@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 
 // Project Images
 import monksHub from "../assets/monksHub.png";
@@ -24,7 +24,6 @@ export default function Projects() {
       live: "https://monks-hub-zeta.vercel.app/",
       github: "https://github.com/Ozair-AbdulQayoum/Monks-Hub",
     },
-
     {
       title: "Upskill",
       category: "Education Landing Page",
@@ -35,7 +34,6 @@ export default function Projects() {
       live: "https://upskill-gray.vercel.app/",
       github: "https://github.com/Ozair-AbdulQayoum/Upskill",
     },
-
     {
       title: "Vital+Flow",
       category: "Healthcare Platform",
@@ -46,7 +44,6 @@ export default function Projects() {
       live: "https://vitalflow-beta.vercel.app/",
       github: "https://github.com/Ozair-AbdulQayoum/vitalflow",
     },
-
     {
       title: "FindIt",
       category: "Real Estate Platform",
@@ -57,18 +54,16 @@ export default function Projects() {
       live: "https://findit-gold-iota.vercel.app/",
       github: "https://github.com/Ozair-AbdulQayoum/findit",
     },
-
     {
       title: "Elearna",
       category: "Learning Platform",
       image: elearna,
       description:
-        "An online learning platform created with React, featuring modern UI components and interactive user experience.",
+        "An online learning platform created with React, featuring modern UI components and an interactive user experience.",
       tech: ["React", "Tailwind CSS", "Framer Motion"],
       live: "https://elearna-ochre.vercel.app/",
       github: "https://github.com/Ozair-AbdulQayoum/elearna",
     },
-
     {
       title: "Essential",
       category: "Modern Web Platform",
@@ -89,7 +84,6 @@ export default function Projects() {
       tech: ["MERN", "Dashboard", "Database"],
       status: "Future Project",
     },
-
     {
       category: "Web Platform",
       description:
@@ -97,7 +91,6 @@ export default function Projects() {
       tech: ["React", "Node.js", "MongoDB"],
       status: "Planned",
     },
-
     {
       category: "AI Solution",
       description:
@@ -112,359 +105,176 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="min-h-screen bg-[#0F172A] py-24 overflow-hidden"
+      className="min-h-screen overflow-hidden bg-[#0F172A] py-24"
     >
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="mx-auto max-w-7xl px-6">
         {/* Header */}
-
         <motion.div
-          initial={{
-            opacity: 0,
-            y: -40,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.7,
-          }}
-          viewport={{
-            once: true,
-          }}
-          className="text-center mb-16"
+          initial={{ opacity: 0, y: -40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          viewport={{ once: true }}
+          className="mb-16 text-center"
         >
-          <span
-            className="
-            px-4 py-2
-            rounded-full
-            bg-cyan-400/10
-            border border-cyan-400/20
-            text-cyan-400
-            text-sm
-            "
-          >
+          <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-400">
             MY PROJECTS
           </span>
 
-          <h2
-            className="
-            mt-5
-            text-4xl
-            md:text-5xl
-            font-bold
-            text-white
-            "
-          >
+          <h2 className="mt-5 text-4xl font-bold text-white md:text-5xl">
             Featured
             <span className="text-cyan-400"> Projects</span>
           </h2>
 
-          <p
-            className="
-            mt-4
-            text-slate-300
-            max-w-2xl
-            mx-auto
-            "
-          >
+          <p className="mx-auto mt-4 max-w-2xl text-slate-300">
             A collection of projects built with modern technologies, clean
             design, and great user experiences.
           </p>
         </motion.div>
 
         {/* Project Cards */}
-
-        <motion.div
-          layout
-          className="
-          grid
-          md:grid-cols-2
-          lg:grid-cols-3
-          gap-8
-          "
-        >
+        <motion.div layout className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {visibleProjects.map((project, index) => (
-            <motion.div
-              key={index}
+            <motion.article
+              key={project.title}
               layout
-              initial={{
-                opacity: 0,
-                y: 60,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.6,
                 delay: index * 0.1,
               }}
-              viewport={{
-                once: true,
-              }}
-              whileHover={{
-                y: -12,
-              }}
-              className="
-            bg-[#020617]
-            border
-            border-slate-700
-            rounded-3xl
-            overflow-hidden
-            hover:border-cyan-400
-            transition
-            "
+              viewport={{ once: true }}
+              whileHover={{ y: -12 }}
+              className="overflow-hidden rounded-3xl border border-slate-700 bg-[#020617] transition hover:border-cyan-400"
             >
-              {/* Image */}
-
+              {/* Project Image */}
               <div className="h-52 overflow-hidden">
-                {project.image ? (
-                  <motion.img
-                    src={project.image}
-                    alt={project.title}
-                    whileHover={{
-                      scale: 1.1,
-                    }}
-                    transition={{
-                      duration: 0.5,
-                    }}
-                    className="
-              w-full
-              h-full
-              object-cover
-              "
-                  />
-                ) : (
-                  <div
-                    className="
-              h-full
-              flex
-              items-center
-              justify-center
-              bg-gradient-to-br
-              from-cyan-400/20
-              to-[#020617]
-              "
-                  >
-                    <h3 className="text-white text-xl font-bold">
-                      {project.title}
-                    </h3>
-                  </div>
-                )}
+                <motion.img
+                  src={project.image}
+                  alt={`${project.title} project preview`}
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ duration: 0.5 }}
+                  className="h-full w-full object-cover"
+                />
               </div>
 
-              {/* Content */}
-
+              {/* Project Content */}
               <div className="p-6">
-                <span className="text-cyan-400 text-sm">
+                <span className="text-sm text-cyan-400">
                   {project.category}
                 </span>
 
-                <h3
-                  className="
-            mt-2
-            text-2xl
-            font-bold
-            text-white
-            "
-                >
+                <h3 className="mt-2 text-2xl font-bold text-white">
                   {project.title}
                 </h3>
 
-                <p
-                  className="
-            mt-3
-            text-slate-400
-            text-sm
-            leading-relaxed
-            "
-                >
+                <p className="mt-3 text-sm leading-relaxed text-slate-400">
                   {project.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mt-5">
-                  {project.tech.map((item, i) => (
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.tech.map((technology) => (
                     <span
-                      key={i}
-                      className="
-              px-3
-              py-1
-              rounded-full
-              bg-cyan-400/10
-              border border-cyan-400/20
-              text-cyan-400
-              text-xs
-              "
+                      key={technology}
+                      className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-400"
                     >
-                      {item}
+                      {technology}
                     </span>
                   ))}
                 </div>
 
-                <div className="flex gap-4 mt-6">
+                <div className="mt-6 flex flex-wrap gap-4">
                   <a
                     href={project.live}
-                    className="
-            flex
-            items-center
-            gap-2
-            px-4
-            py-2
-            rounded-lg
-            bg-cyan-500
-            text-white
-            text-sm
-            hover:bg-cyan-400
-            transition
-            "
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${project.title} live website in a new tab`}
+                    className="flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2 text-sm text-white transition hover:bg-cyan-400"
                   >
                     Live
-                    <FaExternalLinkAlt />
+                    <FaExternalLinkAlt aria-hidden="true" />
                   </a>
 
                   <a
                     href={project.github}
-                    className="
-            flex
-            items-center
-            gap-2
-            px-4
-            py-2
-            rounded-lg
-            border
-            border-slate-600
-            text-white
-            text-sm
-            hover:border-cyan-400
-            transition
-            "
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${project.title} GitHub repository in a new tab`}
+                    className="flex items-center gap-2 rounded-lg border border-slate-600 px-4 py-2 text-sm text-white transition hover:border-cyan-400"
                   >
                     GitHub
-                    <FaGithub />
+                    <FaGithub aria-hidden="true" />
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </motion.div>
 
-        {/* See More */}
-
-        <div className="flex justify-center mt-14">
+        {/* Show More Button */}
+        <div className="mt-14 flex justify-center">
           <motion.button
-            onClick={() => {
-              setShowMore(!showMore);
-            }}
-            whileHover={{
-              scale: 1.05,
-            }}
-            whileTap={{
-              scale: 0.95,
-            }}
-            className="
-          px-8
-          py-3
-          rounded-xl
-          bg-cyan-500
-          text-white
-          font-semibold
-          hover:bg-cyan-400
-          transition
-          "
+            type="button"
+            onClick={() => setShowMore((previousValue) => !previousValue)}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            aria-expanded={showMore}
+            className="rounded-xl bg-cyan-500 px-8 py-3 font-semibold text-white transition hover:bg-cyan-400"
           >
             {showMore ? "Show Less" : "See More Projects"}
           </motion.button>
         </div>
 
         {/* Upcoming Projects */}
-
         <div className="mt-28">
-          <div className="text-center mb-14">
-            <span
-              className="
-          px-4 py-2
-          rounded-full
-          bg-purple-400/10
-          border border-purple-400/20
-          text-purple-400
-          text-sm
-          "
-            >
+          <div className="mb-14 text-center">
+            <span className="rounded-full border border-purple-400/20 bg-purple-400/10 px-4 py-2 text-sm text-purple-400">
               UPCOMING PROJECTS
             </span>
 
-            <h2
-              className="
-          mt-5
-          text-4xl
-          md:text-5xl
-          font-bold
-          text-white
-          "
-            >
+            <h2 className="mt-5 text-4xl font-bold text-white md:text-5xl">
               More
               <span className="text-purple-400"> Ideas</span>
             </h2>
           </div>
 
-          <div
-            className="
-          grid
-          md:grid-cols-3
-          gap-8
-          "
-          >
+          <div className="grid gap-8 md:grid-cols-3">
             {upcomingProjects.map((project, index) => (
-              <motion.div
-                key={index}
-                whileHover={{
-                  y: -10,
+              <motion.article
+                key={`${project.category}-${index}`}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.1,
                 }}
-                className="
-          bg-[#020617]
-          border
-          border-dashed
-          border-purple-400/40
-          rounded-3xl
-          p-6
-          "
+                viewport={{ once: true }}
+                whileHover={{ y: -10 }}
+                className="rounded-3xl border border-dashed border-purple-400/40 bg-[#020617] p-6"
               >
-                <span className="text-purple-400 text-sm">
+                <span className="text-sm text-purple-400">
                   {project.category}
                 </span>
 
-                <p className="mt-4 text-slate-400 text-sm">
+                <p className="mt-4 text-sm leading-relaxed text-slate-400">
                   {project.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mt-5">
-                  {project.tech.map((item, i) => (
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.tech.map((technology) => (
                     <span
-                      key={i}
-                      className="
-              px-3 py-1
-              rounded-full
-              bg-purple-400/10
-              text-purple-400
-              text-xs
-              "
+                      key={technology}
+                      className="rounded-full bg-purple-400/10 px-3 py-1 text-xs text-purple-400"
                     >
-                      {item}
+                      {technology}
                     </span>
                   ))}
                 </div>
 
-                <div
-                  className="
-          mt-6
-          text-yellow-400
-          text-sm
-          "
-                >
+                <div className="mt-6 text-sm text-yellow-400">
                   🚀 {project.status}
                 </div>
-              </motion.div>
+              </motion.article>
             ))}
           </div>
         </div>
