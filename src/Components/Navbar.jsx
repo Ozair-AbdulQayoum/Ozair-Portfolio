@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { TypeAnimation } from "react-type-animation";
 import { FaBars, FaDownload, FaTimes } from "react-icons/fa";
 
 const navLinks = [
@@ -17,7 +18,6 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
-  // Change navbar background after scrolling.
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -34,7 +34,6 @@ export default function Navbar() {
     };
   }, []);
 
-  // Detect the currently visible section.
   useEffect(() => {
     const sections = navLinks
       .map((link) => document.getElementById(link.id))
@@ -73,7 +72,6 @@ export default function Navbar() {
     };
   }, []);
 
-  // Close mobile navigation with the Escape key.
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -88,7 +86,6 @@ export default function Navbar() {
     };
   }, []);
 
-  // Prevent body scrolling while the mobile menu is open.
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
 
@@ -169,22 +166,26 @@ export default function Navbar() {
           lg:px-8
         "
       >
-        {/* Logo */}
-        <a
+        {/* Typing animated logo */}
+        <motion.a
           href="#home"
           onClick={(event) => scrollToSection(event, "home")}
           aria-label="Ozair Wardak — return to homepage"
+          initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
+          whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
           className="
             group
             z-10
             inline-flex
+            min-w-[190px]
             items-center
-            gap-1
             rounded-lg
             text-xl
             font-bold
             tracking-tight
-            text-white
             focus:outline-none
             focus-visible:ring-2
             focus-visible:ring-cyan-400
@@ -204,10 +205,21 @@ export default function Navbar() {
             &lt;
           </span>
 
-          <span>
-            Ozair
-            <span className="text-cyan-400"> Wardak</span>
-          </span>
+          {shouldReduceMotion ? (
+            <span className="mx-1 whitespace-nowrap text-white">
+              Ozair <span className="text-cyan-400">Wardak</span>
+            </span>
+          ) : (
+            <TypeAnimation
+              sequence={["Ozair Wardak", 3000, "", 700]}
+              wrapper="span"
+              speed={45}
+              deletionSpeed={55}
+              repeat={Infinity}
+              cursor
+              className="mx-1 whitespace-nowrap text-white"
+            />
+          )}
 
           <span
             aria-hidden="true"
@@ -220,7 +232,7 @@ export default function Navbar() {
           >
             /&gt;
           </span>
-        </a>
+        </motion.a>
 
         {/* Centered desktop navigation */}
         <ul

@@ -9,29 +9,15 @@ import Contact from "./Components/Contact";
 
 export default function App() {
   return (
-    <div className="bg-[#020617] text-white overflow-x-hidden">
+    <div className="min-h-screen overflow-x-hidden bg-[#020617] text-white">
       <Navbar />
 
       <main>
-        <section id="home">
-          <Hero />
-        </section>
-
-        <section id="about">
-          <About />
-        </section>
-
-        <section id="skills">
-          <Skills />
-        </section>
-
-        <section id="projects">
-          <Projects />
-        </section>
-
-        <section id="contact">
-          <Contact />
-        </section>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
       </main>
     </div>
   );

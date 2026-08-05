@@ -14,9 +14,9 @@ import { FiArrowRight, FiDownload } from "react-icons/fi";
 const roles = [
   "Frontend Developer",
   2000,
-  "React Developer",
+  "UI/UX Designer",
   2000,
-  "UI-Focused Developer",
+  "Backend Learner",
   2000,
 ];
 
@@ -53,7 +53,7 @@ const techs = [
   },
 ];
 
-function AnimatedRole() {
+function AnimatedRole({ shouldReduceMotion }) {
   return (
     <p
       className="
@@ -65,13 +65,18 @@ function AnimatedRole() {
         sm:text-2xl
       "
     >
-      <TypeAnimation
-        sequence={roles}
-        speed={50}
-        repeat={Infinity}
-        wrapper="span"
-        cursor
-      />
+      {shouldReduceMotion ? (
+        <span>Frontend Developer</span>
+      ) : (
+        <TypeAnimation
+          sequence={roles}
+          speed={50}
+          deletionSpeed={55}
+          repeat={Infinity}
+          wrapper="span"
+          cursor
+        />
+      )}
     </p>
   );
 }
@@ -80,7 +85,10 @@ export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
 
   const scrollToProjects = () => {
-    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("projects")?.scrollIntoView({
+      behavior: shouldReduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
   };
 
   return (
@@ -91,6 +99,7 @@ export default function Hero() {
         relative
         flex
         min-h-screen
+        scroll-mt-20
         items-center
         overflow-hidden
         bg-[#0f172a]
@@ -133,9 +142,22 @@ export default function Hero() {
       >
         {/* Left content */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
+          initial={
+            shouldReduceMotion
+              ? false
+              : {
+                  opacity: 0,
+                  x: -40,
+                }
+          }
+          animate={{
+            opacity: 1,
+            x: 0,
+          }}
+          transition={{
+            duration: 0.7,
+            ease: "easeOut",
+          }}
           className="text-center lg:text-left"
         >
           <div
@@ -197,7 +219,7 @@ export default function Hero() {
             Ozair <span className="text-cyan-400">Wardak</span>
           </h1>
 
-          <AnimatedRole />
+          <AnimatedRole shouldReduceMotion={shouldReduceMotion} />
 
           <p
             className="
@@ -298,9 +320,22 @@ export default function Hero() {
 
         {/* Right visual */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          initial={
+            shouldReduceMotion
+              ? false
+              : {
+                  opacity: 0,
+                  scale: 0.9,
+                }
+          }
+          animate={{
+            opacity: 1,
+            scale: 1,
+          }}
+          transition={{
+            duration: 0.8,
+            ease: "easeOut",
+          }}
           className="flex items-center justify-center"
         >
           <div
@@ -326,10 +361,16 @@ export default function Hero() {
               "
             />
 
-            {/* Orbit circles */}
+            {/* Outer orbit */}
             <motion.div
               aria-hidden="true"
-              animate={shouldReduceMotion ? {} : { rotate: 360 }}
+              animate={
+                shouldReduceMotion
+                  ? {}
+                  : {
+                      rotate: 360,
+                    }
+              }
               transition={{
                 duration: 30,
                 repeat: Infinity,
@@ -345,6 +386,7 @@ export default function Hero() {
               "
             />
 
+            {/* Inner orbit */}
             <div
               aria-hidden="true"
               className="
