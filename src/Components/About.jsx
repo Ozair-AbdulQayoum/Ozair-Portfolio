@@ -1,412 +1,457 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
-import { FaCode, FaPalette, FaDatabase } from "react-icons/fa";
+import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  FaArrowRight,
+  FaCode,
+  FaDatabase,
+  FaGraduationCap,
+  FaPalette,
+} from "react-icons/fa";
 
-function Counter({ number, title }) {
-  const ref = useRef(null);
+const focusAreas = [
+  {
+    icon: FaCode,
+    title: "Frontend Development",
+    description:
+      "Building responsive and accessible interfaces with React, JavaScript, and Tailwind CSS.",
+  },
+  {
+    icon: FaPalette,
+    title: "UI Implementation",
+    description:
+      "Translating layouts and design ideas into clean, consistent, and user-friendly web experiences.",
+  },
+  {
+    icon: FaDatabase,
+    title: "Full-Stack Learning",
+    description:
+      "Expanding my knowledge of Node.js, Express, MongoDB, APIs, and backend application development.",
+  },
+];
 
-  const isInView = useInView(ref, {
-    once: true,
-  });
-
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (isInView) {
-      let start = 0;
-
-      const timer = setInterval(() => {
-        start++;
-
-        setCount(start);
-
-        if (start === number) {
-          clearInterval(timer);
-        }
-      }, 150);
-
-      return () => clearInterval(timer);
-    }
-  }, [isInView, number]);
-
-  return (
-    <div
-      ref={ref}
-      className="
-      bg-[#020617]
-      border
-      border-slate-700
-      rounded-xl
-      p-4
-      text-center
-      "
-    >
-      <h4
-        className="
-        text-2xl
-        font-bold
-        text-cyan-400
-        "
-      >
-        {count}+
-      </h4>
-
-      <p
-        className="
-        text-xs
-        text-slate-400
-        mt-1
-        "
-      >
-        {title}
-      </p>
-    </div>
-  );
-}
+const highlights = [
+  {
+    value: "6+",
+    label: "Completed projects",
+  },
+  {
+    value: "React",
+    label: "Primary framework",
+  },
+  {
+    value: "MERN",
+    label: "Current learning path",
+  },
+];
 
 export default function About() {
-  const focus = [
-    {
-      icon: <FaCode />,
-      title: "Frontend Development",
-      text: "Building responsive and interactive user interfaces with modern technologies.",
-    },
-    {
-      icon: <FaDatabase />,
-      title: "Full Stack Learning",
-      text: "Developing backend knowledge to create complete web applications.",
-    },
-    {
-      icon: <FaPalette />,
-      title: "UI/UX Design",
-      text: "Designing clean, user-friendly experiences with modern layouts.",
-    },
-  ];
+  const shouldReduceMotion = useReducedMotion();
 
-  const stats = [
-    {
-      number: 6,
-      title: "Projects Built",
-    },
-    {
-      number: 9,
-      title: "Technologies Used",
-    },
-    {
-      number: 6,
-      title: "Months Experience",
-    },
-  ];
+  const scrollToProjects = () => {
+    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <section
       id="about"
-      className="
-      min-h-screen
-      bg-[#0F172A]
-      py-24
-      "
+      aria-labelledby="about-heading"
+      className="relative overflow-hidden bg-[#0f172a] py-24 sm:py-28"
     >
+      {/* Background decoration */}
       <div
+        aria-hidden="true"
         className="
-        max-w-7xl
-        mx-auto
-        px-6
+          absolute
+          -left-40
+          top-1/3
+          h-96
+          w-96
+          rounded-full
+          bg-cyan-500/5
+          blur-3xl
         "
-      >
-        {/* HEADER */}
+      />
 
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
+        {/* Section heading */}
         <motion.div
-          initial={{
-            opacity: 0,
-            y: -30,
-          }}
+          initial={
+            shouldReduceMotion
+              ? false
+              : {
+                  opacity: 0,
+                  y: 30,
+                }
+          }
           whileInView={{
             opacity: 1,
             y: 0,
           }}
-          transition={{
-            duration: 0.7,
-          }}
           viewport={{
             once: true,
+            amount: 0.3,
           }}
-          className="
-          text-center
-          mb-16
-          "
+          transition={{
+            duration: 0.6,
+            ease: "easeOut",
+          }}
+          className="mx-auto mb-16 max-w-3xl text-center"
         >
           <span
             className="
-            px-4
-            py-2
-            rounded-full
-            bg-cyan-400/10
-            border
-            border-cyan-400/20
-            text-cyan-400
-            text-sm
-            font-medium
+              inline-flex
+              rounded-full
+              border
+              border-cyan-400/20
+              bg-cyan-400/10
+              px-4
+              py-2
+              text-sm
+              font-medium
+              text-cyan-300
             "
           >
-            ABOUT ME
+            About me
           </span>
 
           <h2
+            id="about-heading"
             className="
-            mt-5
-            text-4xl
-            md:text-5xl
-            font-bold
-            text-white
+              mt-5
+              text-4xl
+              font-bold
+              tracking-tight
+              text-white
+              sm:text-5xl
             "
           >
-            Know More About <span className="text-cyan-400">Me</span>
+            Building skills through
+            <span className="text-cyan-400"> real projects</span>
           </h2>
 
-          <p
-            className="
-            mt-4
-            text-slate-300
-            text-lg
-            max-w-2xl
-            mx-auto
-            "
-          >
-            Passionate developer focused on creating modern, scalable and
-            user-friendly digital experiences.
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+            I enjoy turning ideas into responsive web experiences while
+            continuously improving my technical and design skills.
           </p>
         </motion.div>
 
-        <div
-          className="
-          grid
-          md:grid-cols-2
-          gap-12
-          items-center
-          "
-        >
-          {/* PROFILE */}
-
+        <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          {/* Developer profile */}
           <motion.div
-            initial={{
-              opacity: 0,
-              x: -50,
-            }}
+            initial={
+              shouldReduceMotion
+                ? false
+                : {
+                    opacity: 0,
+                    x: -40,
+                  }
+            }
             whileInView={{
               opacity: 1,
               x: 0,
             }}
-            transition={{
-              duration: 0.8,
-            }}
             viewport={{
               once: true,
+              amount: 0.25,
             }}
-            className="
-            flex
-            justify-center
-            "
+            transition={{
+              duration: 0.7,
+              ease: "easeOut",
+            }}
+            className="mx-auto w-full max-w-md lg:mx-0"
           >
             <div
               className="
-              bg-[#020617]
-              border
-              border-slate-700
-              rounded-3xl
-              p-8
-              text-center
-              w-full
-              max-w-sm
+                relative
+                overflow-hidden
+                rounded-3xl
+                border
+                border-slate-800
+                bg-slate-950
+                p-7
+                shadow-2xl
+                shadow-black/20
+                sm:p-8
               "
             >
               <div
+                aria-hidden="true"
                 className="
-                w-40
-                h-40
-                mx-auto
-                rounded-full
-                bg-slate-800
-                border
-                border-cyan-400/30
-                flex
-                items-center
-                justify-center
-                text-5xl
-                font-bold
-                text-cyan-400
-                "
-              >
-                OW
-              </div>
-
-              <div
-                className="
-                mt-6
-                inline-flex
-                items-center
-                gap-2
-                px-4
-                py-2
-                rounded-full
-                bg-green-400/10
-                border
-                border-green-400/20
-                text-green-400
-                text-sm
-                "
-              >
-                <span
-                  className="
-                  w-2
-                  h-2
-                  bg-green-400
+                  absolute
+                  right-0
+                  top-0
+                  h-40
+                  w-40
+                  translate-x-1/3
+                  -translate-y-1/3
                   rounded-full
-                  animate-pulse
+                  bg-cyan-500/10
+                  blur-2xl
+                "
+              />
+
+              <div className="relative">
+                <div
+                  className="
+                    flex
+                    h-28
+                    w-28
+                    items-center
+                    justify-center
+                    rounded-3xl
+                    border
+                    border-cyan-400/30
+                    bg-cyan-400/10
+                    text-4xl
+                    font-bold
+                    text-cyan-400
+                    shadow-lg
+                    shadow-cyan-500/10
                   "
-                />
-                Available For Projects
+                >
+                  OW
+                </div>
+
+                <div
+                  className="
+                    mt-7
+                    inline-flex
+                    items-center
+                    gap-2
+                    rounded-full
+                    border
+                    border-emerald-400/20
+                    bg-emerald-400/10
+                    px-3
+                    py-1.5
+                    text-sm
+                    font-medium
+                    text-emerald-300
+                  "
+                >
+                  <span
+                    aria-hidden="true"
+                    className="
+                      h-2
+                      w-2
+                      rounded-full
+                      bg-emerald-400
+                      motion-safe:animate-pulse
+                    "
+                  />
+                  Open to opportunities
+                </div>
+
+                <h3 className="mt-6 text-2xl font-bold text-white">
+                  Ozair Wardak
+                </h3>
+
+                <p className="mt-2 text-lg font-medium text-cyan-400">
+                  Frontend Developer
+                </p>
+
+                <div className="mt-6 flex items-start gap-3 text-slate-400">
+                  <FaGraduationCap
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-cyan-400"
+                  />
+
+                  <p className="leading-7">
+                    Computer Science student learning modern frontend and
+                    full-stack web development.
+                  </p>
+                </div>
+
+                <div className="mt-8 grid grid-cols-3 gap-3">
+                  {highlights.map((item) => (
+                    <div
+                      key={item.label}
+                      className="
+                        rounded-2xl
+                        border
+                        border-slate-800
+                        bg-slate-900/70
+                        px-3
+                        py-4
+                        text-center
+                      "
+                    >
+                      <strong className="block text-lg text-cyan-400 sm:text-xl">
+                        {item.value}
+                      </strong>
+
+                      <span className="mt-1 block text-xs leading-5 text-slate-400">
+                        {item.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
-
-              <h3
-                className="
-                mt-6
-                text-2xl
-                font-bold
-                text-white
-                "
-              >
-                MERN Developer
-              </h3>
-
-              <p
-                className="
-                mt-2
-                text-slate-400
-                "
-              >
-                Frontend Developer
-                <br />
-                Backend Learner
-              </p>
             </div>
           </motion.div>
 
-          {/* CONTENT */}
-
+          {/* About content */}
           <motion.div
-            initial={{
-              opacity: 0,
-              x: 50,
-            }}
+            initial={
+              shouldReduceMotion
+                ? false
+                : {
+                    opacity: 0,
+                    x: 40,
+                  }
+            }
             whileInView={{
               opacity: 1,
               x: 0,
             }}
-            transition={{
-              duration: 0.8,
-            }}
             viewport={{
               once: true,
+              amount: 0.2,
+            }}
+            transition={{
+              duration: 0.7,
+              ease: "easeOut",
             }}
           >
-            <h3
-              className="
-              text-3xl
-              font-bold
-              text-white
-              "
-            >
-              Hello, I'm <span className="text-cyan-400">Ozair Wardak</span>
-              👋
-            </h3>
-
             <p
               className="
-              mt-5
-              text-slate-300
-              text-lg
-              leading-relaxed
+                text-sm
+                font-semibold
+                uppercase
+                tracking-[0.2em]
+                text-cyan-400
               "
             >
-              I am a Computer Science student and Full Stack Developer
-              passionate about building modern web applications with clean
-              design and excellent user experience.
-              <br />
-              <br />
-              Currently, I am improving my MERN Stack skills and creating
-              scalable software solutions.
+              My journey
             </p>
 
-            {/* WHAT I DO */}
-
-            <div
+            <h3
               className="
-              grid
-              sm:grid-cols-3
-              gap-4
-              mt-8
+                mt-3
+                text-3xl
+                font-bold
+                leading-tight
+                text-white
+                sm:text-4xl
               "
             >
-              {focus.map((item, index) => (
-                <div
-                  key={index}
-                  className="
-                  bg-[#020617]
-                  border
-                  border-slate-700
-                  rounded-xl
-                  p-4
-                  hover:border-cyan-400
-                  transition
-                  "
+              I create thoughtful interfaces and learn by building.
+            </h3>
+
+            <div className="mt-6 space-y-5 text-base leading-8 text-slate-300 sm:text-lg">
+              <p>
+                I am a Computer Science student and frontend developer focused
+                on creating responsive, accessible, and user-friendly web
+                applications. I primarily work with React, JavaScript, and
+                Tailwind CSS.
+              </p>
+
+              <p>
+                My projects have helped me strengthen my understanding of
+                reusable components, responsive layouts, API integration,
+                animations, Git workflows, and application deployment.
+              </p>
+
+              <p>
+                I am currently expanding into backend development with Node.js,
+                Express, and MongoDB so I can build more complete full-stack
+                applications.
+              </p>
+            </div>
+
+            {/* Focus cards */}
+            <div className="mt-9 grid gap-4 sm:grid-cols-2">
+              {focusAreas.map(({ icon: Icon, title, description }, index) => (
+                <motion.article
+                  key={title}
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : {
+                          opacity: 0,
+                          y: 25,
+                        }
+                  }
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  viewport={{
+                    once: true,
+                    amount: 0.3,
+                  }}
+                  transition={{
+                    duration: 0.5,
+                    delay: index * 0.1,
+                  }}
+                  className={`
+                      rounded-2xl
+                      border
+                      border-slate-800
+                      bg-slate-950
+                      p-5
+                      transition
+                      duration-300
+                      hover:border-cyan-400/60
+                      ${index === focusAreas.length - 1 ? "sm:col-span-2" : ""}
+                    `}
                 >
                   <div
                     className="
-                  text-cyan-400
-                  text-2xl
-                  mb-3
-                  "
+                        flex
+                        h-11
+                        w-11
+                        items-center
+                        justify-center
+                        rounded-xl
+                        bg-cyan-400/10
+                        text-xl
+                        text-cyan-400
+                      "
                   >
-                    {item.icon}
+                    <Icon aria-hidden="true" />
                   </div>
 
-                  <h4
-                    className="
-                  text-white
-                  font-semibold
-                  "
-                  >
-                    {item.title}
+                  <h4 className="mt-4 text-lg font-semibold text-white">
+                    {title}
                   </h4>
 
-                  <p
-                    className="
-                  text-sm
-                  text-slate-400
-                  mt-2
-                  "
-                  >
-                    {item.text}
+                  <p className="mt-2 text-sm leading-7 text-slate-400">
+                    {description}
                   </p>
-                </div>
+                </motion.article>
               ))}
             </div>
 
-            {/* ANIMATED STATS */}
-
-            <div
+            <button
+              type="button"
+              onClick={scrollToProjects}
               className="
-              grid
-              grid-cols-3
-              gap-4
-              mt-10
+                mt-9
+                inline-flex
+                items-center
+                gap-2
+                rounded-xl
+                border
+                border-slate-700
+                px-5
+                py-3
+                font-semibold
+                text-white
+                transition
+                duration-300
+                hover:border-cyan-400
+                hover:text-cyan-300
+                focus:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-cyan-400
+                focus-visible:ring-offset-2
+                focus-visible:ring-offset-slate-900
               "
             >
-              {stats.map((stat, index) => (
-                <Counter key={index} number={stat.number} title={stat.title} />
-              ))}
-            </div>
+              Explore my projects
+              <FaArrowRight aria-hidden="true" />
+            </button>
           </motion.div>
         </div>
       </div>
