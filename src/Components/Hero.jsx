@@ -1,57 +1,9 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import {
-  SiReact,
-  SiJavascript,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiMongodb,
-  SiFigma,
-} from "react-icons/si";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
 
-const roles = [
-  "Frontend Developer",
-  2000,
-  "UI/UX Designer",
-  2000,
-  "Backend Learner",
-  2000,
-];
-
-const techs = [
-  {
-    name: "React",
-    icon: SiReact,
-    position: "top-0 left-1/2 -translate-x-1/2",
-  },
-  {
-    name: "JavaScript",
-    icon: SiJavascript,
-    position: "top-[22%] right-0",
-  },
-  {
-    name: "Tailwind CSS",
-    icon: SiTailwindcss,
-    position: "bottom-[22%] right-0",
-  },
-  {
-    name: "Node.js",
-    icon: SiNodedotjs,
-    position: "bottom-0 left-1/2 -translate-x-1/2",
-  },
-  {
-    name: "MongoDB",
-    icon: SiMongodb,
-    position: "bottom-[22%] left-0",
-  },
-  {
-    name: "Figma",
-    icon: SiFigma,
-    position: "top-[22%] left-0",
-  },
-];
+import { roles, techs, heroData } from "./HeroData";
 
 function AnimatedRole({ shouldReduceMotion }) {
   return (
@@ -103,28 +55,50 @@ export default function Hero() {
         items-center
         overflow-hidden
         bg-[#0f172a]
-        px-6
+        px-5
         pb-16
         pt-28
+        sm:px-6
         sm:pb-20
         lg:px-8
       "
     >
-      {/* Background decoration */}
+      {/* ================= BACKGROUND GLOW ================= */}
+
       <div
         aria-hidden="true"
         className="
+          pointer-events-none
           absolute
           left-1/2
           top-0
-          h-96
-          w-96
+          h-72
+          w-72
           -translate-x-1/2
           rounded-full
           bg-cyan-500/10
           blur-3xl
+          sm:h-96
+          sm:w-96
         "
       />
+
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute
+          bottom-0
+          right-0
+          h-64
+          w-64
+          rounded-full
+          bg-cyan-500/5
+          blur-3xl
+        "
+      />
+
+      {/* ================= MAIN CONTAINER ================= */}
 
       <div
         className="
@@ -135,12 +109,15 @@ export default function Hero() {
           w-full
           max-w-7xl
           items-center
-          gap-16
+          gap-14
           lg:grid-cols-2
           lg:gap-12
         "
       >
-        {/* Left content */}
+        {/* =====================================================
+            LEFT CONTENT
+        ====================================================== */}
+
         <motion.div
           initial={
             shouldReduceMotion
@@ -160,6 +137,8 @@ export default function Hero() {
           }}
           className="text-center lg:text-left"
         >
+          {/* Availability Badge */}
+
           <div
             className="
               mb-6
@@ -187,21 +166,27 @@ export default function Hero() {
                 motion-safe:animate-pulse
               "
             />
-            Available for opportunities
+
+            {heroData.badge}
           </div>
+
+          {/* Greeting */}
 
           <p
             className="
               mb-3
-              text-base
+              text-sm
               font-medium
               uppercase
               tracking-[0.2em]
               text-slate-400
+              sm:text-base
             "
           >
-            Hello, I’m
+            {heroData.greeting}
           </p>
+
+          {/* Name */}
 
           <h1
             id="hero-heading"
@@ -216,10 +201,15 @@ export default function Hero() {
               xl:text-7xl
             "
           >
-            Ozair <span className="text-cyan-400">Wardak</span>
+            {heroData.firstName}{" "}
+            <span className="text-cyan-400">{heroData.lastName}</span>
           </h1>
 
+          {/* Animated Role */}
+
           <AnimatedRole shouldReduceMotion={shouldReduceMotion} />
+
+          {/* Description */}
 
           <p
             className="
@@ -233,10 +223,10 @@ export default function Hero() {
               lg:mx-0
             "
           >
-            I build responsive, accessible, and user-friendly web applications
-            using React, JavaScript, and Tailwind CSS. I am also expanding my
-            backend knowledge to create complete MERN-stack applications.
+            {heroData.description}
           </p>
+
+          {/* Buttons */}
 
           <div
             className="
@@ -280,11 +270,11 @@ export default function Hero() {
               "
             >
               View Projects
-              <FiArrowRight aria-hidden="true" />
+              <FiArrowRight aria-hidden="true" className="text-lg" />
             </button>
 
             <a
-              href="/Ozair-Wardak-CV.pdf"
+              href={heroData.cv}
               download
               className="
                 inline-flex
@@ -312,13 +302,16 @@ export default function Hero() {
                 sm:w-auto
               "
             >
-              <FiDownload aria-hidden="true" />
+              <FiDownload aria-hidden="true" className="text-lg" />
               Download CV
             </a>
           </div>
         </motion.div>
 
-        {/* Right visual */}
+        {/* =====================================================
+            RIGHT VISUAL
+        ====================================================== */}
+
         <motion.div
           initial={
             shouldReduceMotion
@@ -338,30 +331,39 @@ export default function Hero() {
           }}
           className="flex items-center justify-center"
         >
+          {/* Orbit Container */}
+
           <div
             className="
               relative
-              h-[290px]
-              w-[290px]
+              h-[280px]
+              w-[280px]
               sm:h-[350px]
               sm:w-[350px]
               md:h-[400px]
               md:w-[400px]
+              lg:h-[430px]
+              lg:w-[430px]
             "
           >
-            {/* Outer glow */}
+            {/* Outer Glow */}
+
             <div
               aria-hidden="true"
               className="
+                pointer-events-none
                 absolute
-                inset-8
+                inset-10
                 rounded-full
                 bg-cyan-400/10
                 blur-3xl
               "
             />
 
-            {/* Outer orbit */}
+            {/* =================================================
+                ROTATING OUTER RING
+            ================================================== */}
+
             <motion.div
               aria-hidden="true"
               animate={
@@ -377,6 +379,7 @@ export default function Hero() {
                 ease: "linear",
               }}
               className="
+                pointer-events-none
                 absolute
                 inset-0
                 rounded-full
@@ -386,10 +389,105 @@ export default function Hero() {
               "
             />
 
-            {/* Inner orbit */}
+            {/* =================================================
+                TECHNOLOGY WHEEL
+            ================================================== */}
+
+            <motion.div
+              className="
+                absolute
+                inset-0
+              "
+              animate={
+                shouldReduceMotion
+                  ? {}
+                  : {
+                      rotate: 360,
+                    }
+              }
+              transition={{
+                duration: 18,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+            >
+              {techs.map(({ name, icon: Icon, position }) => (
+                <div
+                  key={name}
+                  className={`
+                      absolute
+                      z-20
+                      ${position}
+                    `}
+                >
+                  {/* Counter Rotation */}
+
+                  <motion.div
+                    animate={
+                      shouldReduceMotion
+                        ? {}
+                        : {
+                            rotate: -360,
+                          }
+                    }
+                    transition={{
+                      duration: 18,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                    title={name}
+                    aria-label={name}
+                  >
+                    <div
+                      className="
+                          group
+                          flex
+                          h-11
+                          w-11
+                          cursor-default
+                          items-center
+                          justify-center
+                          rounded-full
+                          border
+                          border-slate-700
+                          bg-slate-950
+                          text-xl
+                          text-cyan-400
+                          shadow-xl
+                          shadow-black/30
+                          transition-all
+                          duration-300
+                          hover:scale-125
+                          hover:border-cyan-400
+                          hover:bg-slate-900
+                          hover:text-cyan-300
+                          sm:h-14
+                          sm:w-14
+                          sm:text-2xl
+                        "
+                    >
+                      <Icon
+                        aria-hidden="true"
+                        className="
+                            transition-transform
+                            duration-300
+                            group-hover:scale-110
+                          "
+                      />
+                    </div>
+                  </motion.div>
+                </div>
+              ))}
+            </motion.div>
+
+            {/* =================================================
+                INNER ORBIT
+            ================================================== */}
+
             <div
               aria-hidden="true"
               className="
+                pointer-events-none
                 absolute
                 inset-10
                 rounded-full
@@ -398,100 +496,71 @@ export default function Hero() {
               "
             />
 
-            {/* Center content */}
+            {/* =================================================
+                PROFILE IMAGE
+            ================================================== */}
+
             <div
               className="
                 absolute
-                inset-[27%]
-                flex
-                flex-col
-                items-center
-                justify-center
+                inset-[20%]
+                z-10
+                overflow-hidden
                 rounded-full
-                border
-                border-cyan-400/30
-                bg-slate-950/90
-                text-center
+                border-2
+                border-cyan-400/40
+                bg-slate-950
                 shadow-2xl
-                shadow-cyan-500/10
-                backdrop-blur
+                shadow-cyan-500/20
               "
             >
-              <span
+              <img
+                src={heroData.profileImage}
+                alt="Ozair Wardak"
+                loading="eager"
+                draggable="false"
                 className="
-                  text-xs
-                  font-medium
-                  uppercase
-                  tracking-[0.2em]
-                  text-slate-400
-                  sm:text-sm
+                  h-full
+                  w-full
+                  select-none
+                  object-cover
+                  object-center
                 "
-              >
-                Building with
-              </span>
+              />
 
-              <strong
+              {/* Image Overlay */}
+
+              <div
+                aria-hidden="true"
                 className="
-                  mt-2
-                  text-xl
-                  font-bold
-                  text-white
-                  sm:text-2xl
-                  md:text-3xl
+                  pointer-events-none
+                  absolute
+                  inset-0
+                  rounded-full
+                  bg-cyan-400/5
                 "
-              >
-                MERN Stack
-              </strong>
+              />
             </div>
 
-            {/* Technology icons */}
-            {techs.map(({ name, icon: Icon, position }, index) => (
-              <motion.div
-                key={name}
-                title={name}
-                aria-label={name}
-                className={`absolute ${position}`}
-                animate={
-                  shouldReduceMotion
-                    ? {}
-                    : {
-                        y: [0, -8, 0],
-                      }
-                }
-                transition={{
-                  duration: 2.5,
-                  repeat: Infinity,
-                  delay: index * 0.15,
-                  ease: "easeInOut",
-                }}
-              >
-                <div
-                  className="
-                    flex
-                    h-12
-                    w-12
-                    items-center
-                    justify-center
-                    rounded-full
-                    border
-                    border-slate-700
-                    bg-slate-950
-                    text-xl
-                    text-cyan-400
-                    shadow-xl
-                    transition
-                    duration-300
-                    hover:scale-110
-                    hover:border-cyan-400
-                    sm:h-14
-                    sm:w-14
-                    sm:text-2xl
-                  "
-                >
-                  <Icon aria-hidden="true" />
-                </div>
-              </motion.div>
-            ))}
+            {/* Center Glow */}
+
+            <div
+              aria-hidden="true"
+              className="
+                pointer-events-none
+                absolute
+                left-1/2
+                top-1/2
+                z-0
+                h-40
+                w-40
+                -translate-x-1/2
+                -translate-y-1/2
+                rounded-full
+                bg-cyan-400/10
+                blur-3xl
+              "
+            />
           </div>
         </motion.div>
       </div>

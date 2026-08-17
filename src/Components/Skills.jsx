@@ -1,52 +1,10 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-import {
-  SiReact,
-  SiJavascript,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiMongodb,
-  SiGit,
-  SiGithub,
-  SiFigma,
-} from "react-icons/si";
+import { skillCategories } from "./SkillsData";
 
 export default function Skills() {
-  const icons = [
-    {
-      name: "React",
-      icon: <SiReact />,
-    },
-    {
-      name: "JavaScript",
-      icon: <SiJavascript />,
-    },
-    {
-      name: "Tailwind CSS",
-      icon: <SiTailwindcss />,
-    },
-    {
-      name: "Node.js",
-      icon: <SiNodedotjs />,
-    },
-    {
-      name: "MongoDB",
-      icon: <SiMongodb />,
-    },
-    {
-      name: "Git",
-      icon: <SiGit />,
-    },
-    {
-      name: "GitHub",
-      icon: <SiGithub />,
-    },
-    {
-      name: "Figma",
-      icon: <SiFigma />,
-    },
-  ];
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section
@@ -57,26 +15,34 @@ export default function Skills() {
         overflow-hidden
         bg-[#0f172a]
         py-24
+        sm:py-28
       "
     >
-      <div className="mx-auto max-w-7xl px-6">
-        {/* Header */}
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        {/* ================= HEADER ================= */}
+
         <motion.div
-          initial={{
-            opacity: 0,
-            y: -40,
-          }}
+          initial={
+            shouldReduceMotion
+              ? false
+              : {
+                  opacity: 0,
+                  y: 30,
+                }
+          }
           whileInView={{
             opacity: 1,
             y: 0,
           }}
-          transition={{
-            duration: 0.7,
-          }}
           viewport={{
             once: true,
+            amount: 0.3,
           }}
-          className="mb-14 text-center"
+          transition={{
+            duration: 0.7,
+            ease: "easeOut",
+          }}
+          className="mx-auto mb-14 max-w-3xl text-center"
         >
           <span
             className="
@@ -101,17 +67,18 @@ export default function Skills() {
               mt-5
               text-4xl
               font-bold
+              tracking-tight
               text-white
-              md:text-5xl
+              sm:text-5xl
             "
           >
-            Technologies I<span className="text-cyan-400"> Work With</span>
+            Technologies I <span className="text-cyan-400">Work With</span>
           </h2>
 
           <p
             className="
               mx-auto
-              mt-4
+              mt-5
               max-w-2xl
               text-base
               leading-8
@@ -119,143 +86,269 @@ export default function Skills() {
               sm:text-lg
             "
           >
-            A collection of technologies and tools I use for development,
-            design, version control, and building modern web applications.
+            A collection of technologies, programming concepts, and tools I use
+            to build modern web applications and digital experiences.
           </p>
         </motion.div>
 
-        {/* Moving skill icons */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 40,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.8,
-          }}
-          viewport={{
-            once: true,
-          }}
+        {/* ================= THREE COLUMNS ================= */}
+
+        <div
           className="
-            relative
-            overflow-hidden
-            rounded-3xl
-            border
-            border-slate-800
-            bg-slate-950
-            py-10
+            grid
+            grid-cols-1
+            gap-6
+            lg:grid-cols-3
           "
         >
-          {/* Left fade */}
-          <div
-            aria-hidden="true"
-            className="
-              pointer-events-none
-              absolute
-              inset-y-0
-              left-0
-              z-10
-              w-20
-              bg-gradient-to-r
-              from-slate-950
-              to-transparent
-            "
-          />
+          {skillCategories.map((category, categoryIndex) => (
+            <motion.article
+              key={category.id}
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : {
+                      opacity: 0,
+                      y: 40,
+                    }
+              }
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+                amount: 0.2,
+              }}
+              transition={{
+                duration: 0.6,
+                delay: shouldReduceMotion ? 0 : categoryIndex * 0.15,
+              }}
+              className="
+                overflow-hidden
+                rounded-3xl
+                border
+                border-slate-800
+                bg-slate-950
+                p-6
+                shadow-xl
+                shadow-black/10
+                transition
+                duration-300
+                hover:-translate-y-1
+                hover:border-cyan-400/40
+                sm:p-7
+              "
+            >
+              {/* ================= CATEGORY HEADER ================= */}
 
-          {/* Right fade */}
-          <div
-            aria-hidden="true"
-            className="
-              pointer-events-none
-              absolute
-              inset-y-0
-              right-0
-              z-10
-              w-20
-              bg-gradient-to-l
-              from-slate-950
-              to-transparent
-            "
-          />
-
-          <motion.div
-            className="
-              flex
-              w-max
-              items-center
-              gap-10
-              px-6
-              sm:gap-14
-            "
-            animate={{
-              x: ["0%", "-50%"],
-            }}
-            transition={{
-              duration: 20,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          >
-            {[...icons, ...icons].map((skill, index) => (
-              <motion.div
-                key={`${skill.name}-${index}`}
-                whileHover={{
-                  scale: 1.15,
-                  y: -5,
-                }}
+              <div
                 className="
-                  group
-                  flex
-                  min-w-28
-                  flex-col
-                  items-center
-                  justify-center
-                  gap-3
+                  mb-6
+                  border-b
+                  border-slate-800
+                  pb-5
+                "
+              >
+                <div className="flex items-center gap-4">
+                  <span
+                    className="
+                      flex
+                      h-11
+                      w-11
+                      shrink-0
+                      items-center
+                      justify-center
+                      rounded-xl
+                      bg-cyan-400/10
+                      text-sm
+                      font-bold
+                      text-cyan-400
+                    "
+                  >
+                    {category.number}
+                  </span>
+
+                  <h3
+                    className="
+                      text-xl
+                      font-bold
+                      text-white
+                    "
+                  >
+                    {category.title}
+                  </h3>
+                </div>
+
+                <p
+                  className="
+                    mt-4
+                    text-sm
+                    leading-6
+                    text-slate-400
+                  "
+                >
+                  {category.description}
+                </p>
+              </div>
+
+              {/* ================= MARQUEE ================= */}
+
+              <div
+                className="
+                  relative
+                  overflow-hidden
                   rounded-2xl
                   border
                   border-slate-800
-                  bg-slate-900/60
-                  px-5
-                  py-6
-                  transition
-                  duration-300
-                  hover:border-cyan-400/60
-                  hover:bg-slate-900
+                  bg-slate-900/40
+                  py-3
                 "
               >
-                <div
-                  className="
-                    text-5xl
-                    text-cyan-400
-                    transition
-                    duration-300
-                    group-hover:text-white
-                    sm:text-6xl
-                  "
-                >
-                  {skill.icon}
-                </div>
+                {/* Left Fade */}
 
-                <span
+                <div
+                  aria-hidden="true"
                   className="
-                    whitespace-nowrap
-                    text-sm
-                    font-medium
-                    text-slate-300
-                    transition
-                    group-hover:text-cyan-400
+                    pointer-events-none
+                    absolute
+                    inset-y-0
+                    left-0
+                    z-10
+                    w-10
+                    bg-gradient-to-r
+                    from-slate-900
+                    to-transparent
                   "
+                />
+
+                {/* Right Fade */}
+
+                <div
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    inset-y-0
+                    right-0
+                    z-10
+                    w-10
+                    bg-gradient-to-l
+                    from-slate-900
+                    to-transparent
+                  "
+                />
+
+                <motion.div
+                  className="flex w-max gap-3"
+                  animate={
+                    shouldReduceMotion
+                      ? {}
+                      : {
+                          x: ["0%", "-50%"],
+                        }
+                  }
+                  transition={{
+                    duration: category.skills.length > 6 ? 18 : 12,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
                 >
-                  {skill.name}
+                  {/* Duplicate list for seamless marquee */}
+
+                  {[...category.skills, ...category.skills].map(
+                    (skill, index) => {
+                      const Icon = skill.icon;
+
+                      return (
+                        <motion.div
+                          key={`${skill.name}-${index}`}
+                          whileHover={
+                            shouldReduceMotion
+                              ? {}
+                              : {
+                                  scale: 1.08,
+                                  y: -4,
+                                }
+                          }
+                          className="
+                          group
+                          flex
+                          h-24
+                          w-24
+                          shrink-0
+                          flex-col
+                          items-center
+                          justify-center
+                          rounded-2xl
+                          border
+                          border-slate-800
+                          bg-slate-950
+                          transition-all
+                          duration-300
+                          hover:border-cyan-400/40
+                        "
+                        >
+                          {/* ICON */}
+
+                          <div
+                            className={`
+                            text-3xl
+                            transition-all
+                            duration-300
+                            group-hover:scale-110
+                            ${skill.color}
+                            ${skill.hoverColor}
+                          `}
+                          >
+                            <Icon aria-hidden="true" />
+                          </div>
+
+                          {/* NAME */}
+
+                          <span
+                            className="
+                            mt-2
+                            whitespace-nowrap
+                            text-[11px]
+                            font-medium
+                            text-slate-400
+                            transition-colors
+                            duration-300
+                            group-hover:text-white
+                          "
+                          >
+                            {skill.name}
+                          </span>
+                        </motion.div>
+                      );
+                    },
+                  )}
+                </motion.div>
+              </div>
+
+              {/* ================= SKILL COUNT ================= */}
+
+              <div
+                className="
+                  mt-5
+                  flex
+                  items-center
+                  justify-between
+                  text-xs
+                  text-slate-500
+                "
+              >
+                <span>
+                  {category.skills.length}{" "}
+                  {category.skills.length === 1 ? "skill" : "skills"}
                 </span>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
+
+                <span className="text-cyan-400">Learning & Building</span>
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

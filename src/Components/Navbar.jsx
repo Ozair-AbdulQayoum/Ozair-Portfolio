@@ -3,13 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import { FaBars, FaDownload, FaTimes } from "react-icons/fa";
 
-const navLinks = [
-  { name: "Home", id: "home" },
-  { name: "About", id: "about" },
-  { name: "Skills", id: "skills" },
-  { name: "Projects", id: "projects" },
-  { name: "Contact", id: "contact" },
-];
+import { navLinks, navbarData } from "./NavbarData";
 
 export default function Navbar() {
   const shouldReduceMotion = useReducedMotion();
@@ -17,6 +11,10 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+
+  /* =====================================================
+     SCROLL STATE
+  ===================================================== */
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,43 +32,45 @@ export default function Navbar() {
     };
   }, []);
 
+  /* =====================================================
+     ACTIVE NAVIGATION
+  ===================================================== */
+
   useEffect(() => {
     const sections = navLinks
-      .map((link) => document.getElementById(link.id))
+      .map(({ id }) => document.getElementById(id))
       .filter(Boolean);
 
-    if (sections.length === 0) {
-      return undefined;
-    }
+    if (!sections.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSections = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (firstEntry, secondEntry) =>
-              secondEntry.intersectionRatio - firstEntry.intersectionRatio,
-          );
+    const updateActiveSection = () => {
+      const scrollPosition = window.scrollY + 140;
 
-        if (visibleSections.length > 0) {
-          setActiveSection(visibleSections[0].target.id);
+      let currentSection = "home";
+
+      sections.forEach((section) => {
+        if (scrollPosition >= section.offsetTop) {
+          currentSection = section.id;
         }
-      },
-      {
-        root: null,
-        rootMargin: "-20% 0px -60% 0px",
-        threshold: [0, 0.1, 0.25, 0.5, 0.75],
-      },
-    );
+      });
 
-    sections.forEach((section) => {
-      observer.observe(section);
+      setActiveSection(currentSection);
+    };
+
+    updateActiveSection();
+
+    window.addEventListener("scroll", updateActiveSection, {
+      passive: true,
     });
 
     return () => {
-      observer.disconnect();
+      window.removeEventListener("scroll", updateActiveSection);
     };
   }, []);
+
+  /* =====================================================
+     ESCAPE KEY
+  ===================================================== */
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -86,6 +86,10 @@ export default function Navbar() {
     };
   }, []);
 
+  /* =====================================================
+     PREVENT BODY SCROLL WHEN MOBILE MENU IS OPEN
+  ===================================================== */
+
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
 
@@ -94,14 +98,16 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
+  /* =====================================================
+     SCROLL TO SECTION
+  ===================================================== */
+
   const scrollToSection = (event, sectionId) => {
     event.preventDefault();
 
     const section = document.getElementById(sectionId);
 
-    if (!section) {
-      return;
-    }
+    if (!section) return;
 
     setActiveSection(sectionId);
     setIsOpen(false);
@@ -111,6 +117,10 @@ export default function Navbar() {
       block: "start",
     });
   };
+
+  /* =====================================================
+     DESKTOP LINK STYLE
+  ===================================================== */
 
   const getDesktopLinkClasses = (sectionId) => {
     const isActive = activeSection === sectionId;
@@ -122,7 +132,9 @@ export default function Navbar() {
       font-medium
       transition-colors
       duration-300
+
       ${isActive ? "text-cyan-400" : "text-slate-300 hover:text-white"}
+
       after:absolute
       after:bottom-0
       after:left-0
@@ -130,6 +142,7 @@ export default function Navbar() {
       after:bg-cyan-400
       after:transition-all
       after:duration-300
+
       ${isActive ? "after:w-full" : "after:w-0 hover:after:w-full"}
     `;
   };
@@ -145,13 +158,28 @@ export default function Navbar() {
         border-b
         transition-all
         duration-300
+
         ${
           isScrolled || isOpen
-            ? "border-slate-800 bg-slate-950/95 shadow-lg shadow-black/10 backdrop-blur-xl"
-            : "border-transparent bg-slate-950/70 backdrop-blur-md"
+            ? `
+              border-slate-800
+              bg-slate-950/95
+              shadow-lg
+              shadow-black/10
+              backdrop-blur-xl
+            `
+            : `
+              border-transparent
+              bg-slate-950/70
+              backdrop-blur-md
+            `
         }
       `}
     >
+      {/* =====================================================
+          NAVBAR
+      ===================================================== */}
+
       <nav
         aria-label="Primary navigation"
         className="
@@ -166,16 +194,44 @@ export default function Navbar() {
           lg:px-8
         "
       >
-        {/* Typing animated logo */}
+        {/* =================================================
+            LOGO
+        ================================================= */}
+
         <motion.a
           href="#home"
           onClick={(event) => scrollToSection(event, "home")}
-          aria-label="Ozair Wardak — return to homepage"
-          initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          whileHover={shouldReduceMotion ? {} : { scale: 1.04 }}
-          whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
+          aria-label={`${navbarData.logoName} — return to homepage`}
+          initial={
+            shouldReduceMotion
+              ? false
+              : {
+                  opacity: 0,
+                  x: -20,
+                }
+          }
+          animate={{
+            opacity: 1,
+            x: 0,
+          }}
+          transition={{
+            duration: 0.6,
+            ease: "easeOut",
+          }}
+          whileHover={
+            shouldReduceMotion
+              ? {}
+              : {
+                  scale: 1.04,
+                }
+          }
+          whileTap={
+            shouldReduceMotion
+              ? {}
+              : {
+                  scale: 0.97,
+                }
+          }
           className="
             group
             z-10
@@ -211,13 +267,17 @@ export default function Navbar() {
             </span>
           ) : (
             <TypeAnimation
-              sequence={["Ozair Wardak", 3000, "", 700]}
+              sequence={[navbarData.logoName, 3000, "", 700]}
               wrapper="span"
               speed={45}
               deletionSpeed={55}
               repeat={Infinity}
               cursor
-              className="mx-1 whitespace-nowrap text-white"
+              className="
+                mx-1
+                whitespace-nowrap
+                text-white
+              "
             />
           )}
 
@@ -234,7 +294,10 @@ export default function Navbar() {
           </span>
         </motion.a>
 
-        {/* Centered desktop navigation */}
+        {/* =================================================
+            DESKTOP NAVIGATION
+        ================================================= */}
+
         <ul
           className="
             absolute
@@ -246,23 +309,26 @@ export default function Navbar() {
             lg:flex
           "
         >
-          {navLinks.map((link) => (
-            <li key={link.id}>
+          {navLinks.map(({ name, id }) => (
+            <li key={id}>
               <a
-                href={`#${link.id}`}
-                onClick={(event) => scrollToSection(event, link.id)}
-                aria-current={activeSection === link.id ? "page" : undefined}
-                className={getDesktopLinkClasses(link.id)}
+                href={`#${id}`}
+                onClick={(event) => scrollToSection(event, id)}
+                aria-current={activeSection === id ? "page" : undefined}
+                className={getDesktopLinkClasses(id)}
               >
-                {link.name}
+                {name}
               </a>
             </li>
           ))}
         </ul>
 
-        {/* Desktop CV button */}
+        {/* =================================================
+            DESKTOP CV
+        ================================================= */}
+
         <a
-          href="/Ozair-Wardak-CV.pdf"
+          href={navbarData.cv}
           download
           className="
             z-10
@@ -295,10 +361,13 @@ export default function Navbar() {
           Download CV
         </a>
 
-        {/* Mobile menu button */}
+        {/* =================================================
+            MOBILE MENU BUTTON
+        ================================================= */}
+
         <button
           type="button"
-          onClick={() => setIsOpen((previousValue) => !previousValue)}
+          onClick={() => setIsOpen((previous) => !previous)}
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -331,7 +400,10 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile navigation */}
+      {/* =====================================================
+          MOBILE NAVIGATION
+      ===================================================== */}
+
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
@@ -364,11 +436,18 @@ export default function Navbar() {
               lg:hidden
             "
           >
-            <div className="mx-auto max-w-7xl px-6 py-6">
+            <div
+              className="
+                mx-auto
+                max-w-7xl
+                px-6
+                py-6
+              "
+            >
               <ul className="flex flex-col gap-2">
-                {navLinks.map((link, index) => (
+                {navLinks.map(({ name, id }, index) => (
                   <motion.li
-                    key={link.id}
+                    key={id}
                     initial={
                       shouldReduceMotion
                         ? false
@@ -387,34 +466,45 @@ export default function Navbar() {
                     }}
                   >
                     <a
-                      href={`#${link.id}`}
-                      onClick={(event) => scrollToSection(event, link.id)}
-                      aria-current={
-                        activeSection === link.id ? "page" : undefined
-                      }
+                      href={`#${id}`}
+                      onClick={(event) => scrollToSection(event, id)}
+                      aria-current={activeSection === id ? "page" : undefined}
                       className={`
-                        flex
-                        w-full
-                        items-center
-                        justify-between
-                        rounded-xl
-                        px-4
-                        py-3
-                        font-medium
-                        transition
-                        ${
-                          activeSection === link.id
-                            ? "bg-cyan-400/10 text-cyan-400"
-                            : "text-slate-300 hover:bg-slate-900 hover:text-white"
-                        }
-                      `}
-                    >
-                      {link.name}
+                          flex
+                          w-full
+                          items-center
+                          justify-between
+                          rounded-xl
+                          px-4
+                          py-3
+                          font-medium
+                          transition
 
-                      {activeSection === link.id && (
+                          ${
+                            activeSection === id
+                              ? `
+                                bg-cyan-400/10
+                                text-cyan-400
+                              `
+                              : `
+                                text-slate-300
+                                hover:bg-slate-900
+                                hover:text-white
+                              `
+                          }
+                        `}
+                    >
+                      {name}
+
+                      {activeSection === id && (
                         <span
                           aria-hidden="true"
-                          className="h-2 w-2 rounded-full bg-cyan-400"
+                          className="
+                              h-2
+                              w-2
+                              rounded-full
+                              bg-cyan-400
+                            "
                         />
                       )}
                     </a>
@@ -422,8 +512,10 @@ export default function Navbar() {
                 ))}
               </ul>
 
+              {/* Mobile CV */}
+
               <a
-                href="/Ozair-Wardak-CV.pdf"
+                href={navbarData.cv}
                 download
                 onClick={() => setIsOpen(false)}
                 className="
