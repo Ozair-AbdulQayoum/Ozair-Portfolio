@@ -7,7 +7,7 @@ import {
   SiTailwindcss,
 } from "react-icons/si";
 
-import MyPic from "../assets/MyPic.jpg";
+import MyPic from "../assets/MyPic.JPG";
 
 export const roles = [
   "Frontend Developer",
